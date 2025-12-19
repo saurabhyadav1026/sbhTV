@@ -1,0 +1,264 @@
+/* TV Hub Styles */
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+}
+
+/* Header */
+header {
+    border-bottom: 2px solid #007bff;
+    box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Category Buttons */
+.category-btn {
+    margin: 0.25rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.category-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+}
+
+.category-btn.active {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+/* Channel Cards */
+.channel-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.channel-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+    border-color: #007bff;
+}
+
+.channel-card img {
+    height: 150px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.channel-card:hover img {
+    filter: brightness(1.1);
+}
+
+.channel-card .card-body {
+    padding: 1rem;
+    background-color: #2a2a2a;
+}
+
+.channel-card .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Video Player */
+#video-player {
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    background-color: #000;
+}
+
+/* Footer */
+footer {
+    border-top: 2px solid #007bff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .channel-card {
+        margin-bottom: 1rem;
+    }
+
+    .category-btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+
+    #video-player {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .category-btn {
+        margin: 0.125rem 0;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.channel-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
+
+/* Floating Video Player */
+.floating-video {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    height: 180px;
+    background-color: #000;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 0.3s ease-in-out;
+    pointer-events: none;
+    overflow: hidden;
+    min-width: 200px;
+    min-height: 150px;
+    max-width: 80vw;
+    max-height: 60vh;
+    cursor: move;
+}
+
+.floating-video.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.floating-video.dragging {
+    transition: none;
+    cursor: grabbing;
+}
+
+.floating-video-element {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+/* Resize Handles */
+.resize-handle {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    z-index: 1001;
+}
+
+.resize-handle:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.resize-handle-se {
+    bottom: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    cursor: nw-resize;
+}
+
+.resize-handle-s {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 8px;
+    cursor: ns-resize;
+}
+
+.resize-handle-e {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 40px;
+    cursor: ew-resize;
+}
+
+.close-floating-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.close-floating-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive adjustments for floating video */
+@media (max-width: 768px) {
+    .floating-video {
+        width: 280px;
+        height: 157px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-video {
+        width: 240px;
+        height: 135px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
